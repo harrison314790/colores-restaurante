@@ -247,8 +247,8 @@
     (ver supabase.sql): solo insertar un voto y leer el conteo, nunca ver ni
     borrar votos.
   */
-  const SUPABASE_URL = '';
-  const SUPABASE_ANON_KEY = '';
+  const SUPABASE_URL = 'https://urvpmpelumshedlccqye.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_muVHotHyqRNBFWj25Fm62Q_s1-VIQG6';
   const CONECTADO = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
   const VAR = { fondo: '--fondo', superficie: '--superficie', tinta: '--tinta', suaveTexto: '--suave-texto', acento: '--acento', acentoTexto: '--acento-texto', sobreAcento: '--sobre-acento', suave: '--suave', borde: '--borde', notaFondo: '--nota-fondo', notaTexto: '--nota-texto' };
 
@@ -318,7 +318,11 @@
   let conteo = {};
 
   function cabeceras() {
-    return { apikey: SUPABASE_ANON_KEY, Authorization: 'Bearer ' + SUPABASE_ANON_KEY, 'Content-Type': 'application/json' };
+    // La llave nueva "publishable" (sb_publishable_...) va solo en `apikey`;
+    // la "anon" antigua (empieza por eyJ) también va como Bearer.
+    const h = { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' };
+    if (SUPABASE_ANON_KEY.startsWith('eyJ')) h.Authorization = 'Bearer ' + SUPABASE_ANON_KEY;
+    return h;
   }
 
   function pintarBotonVotar() {
